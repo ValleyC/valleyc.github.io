@@ -104,14 +104,39 @@
     $('#poster-anchor').innerHTML = `<p class="eyebrow">PRESENTATION HIGHLIGHT</p><h2>EDISCO poster</h2><p>${esc(heading.format(localDate(show.date)))}${times}</p><p>${esc(show.location)}</p>${external(base.link,'Official poster listing')}`;
   }
 
+  const sessionDetails = window.SYDNEY_SESSION_DETAILS || {};
+  const paperAuthors = window.SYDNEY_PAPER_AUTHORS || {};
+  const pickAuthors = pick => paperAuthors[pick.link?.match(/\/(?:poster|oral)\/(\d+)\/?$/)?.[1]];
+  function searchText(item) {
+    const details = sessionDetails[item.id] || {};
+    return [item.title,item.notes,item.kind,item.location,item.food,...item.tags,details.overview,
+      ...(details.credits||[]).map(([,value])=>value), ...(details.parts||[]).flatMap(part=>[part.topic,part.people]),
+      ...item.picks.flatMap(pick=>[pick.title,pickAuthors(pick)])].join(' ').toLocaleLowerCase();
+  }
+
+  function renderDetails(item, details) {
+    const credits = details.credits?.length ? `<dl class="event-credits" lang="zh-CN">${details.credits.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : '';
+    const parts = details.parts?.length ? `<details class="poster-picks event-parts" lang="zh-CN"><summary>${esc(details.label)}</summary><ul>${details.parts.map(part=>`<li>${part.time?`<strong class="part-time">${esc(part.time)}</strong> `:''}${external(safeLink(part.link),part.topic)||esc(part.topic)}${part.people?`<span class="part-people">${esc(part.people)}</span>`:''}</li>`).join('')}</ul></details>` : '';
+    const listed = new Set((details.parts||[]).map(part=>part.link));
+    const picks = item.picks.filter(pick=>!listed.has(pick.link));
+    const papers = picks.length ? `<details class="poster-picks event-parts" lang="zh-CN"><summary>展开 ${picks.length} 篇推荐论文与作者</summary><ul>${picks.map(pick=>{
+      const authors = pickAuthors(pick);
+      return `<li>${external(pick.link,pick.title)||esc(pick.title)}${pick.note?` <span>${esc(pick.note)}</span>`:''}${authors?`<span class="part-people">作者：${esc(authors)}</span>`:''}</li>`;
+    }).join('')}</ul></details>` : '';
+    const links = details.links?.length ? `<div class="event-references">${details.links.map(([title,url])=>external(safeLink(url),title,'source-link')).join('')}</div>` : '';
+    return {credits, parts, papers, links};
+  }
+
   function row(item) {
     const planned = Boolean(items.find(entry=>entry.id===item.id)?.planned);
     const conflicts = view==='recommended'||!planned ? [] : overlaps(item);
     const conflictLabel = conflicts.length ? `<span class="tag conflict" title="${esc(conflicts.map(x=>x.title).join(', '))}">Overlap</span>` : '';
-    const notes = item.notes ? `<p class="note">${esc(item.notes)}</p>` : '';
-    const picks = item.picks.length ? `<details class="poster-picks"><summary>${item.picks.length} papers to look for</summary><ul>${item.picks.map(p=>`<li>${external(p.link,p.title)||esc(p.title)}${p.note?` <span>${esc(p.note)}</span>`:''}</li>`).join('')}</ul></details>` : '';
+    const details = sessionDetails[item.id] || {};
+    const {credits, parts, papers, links} = renderDetails(item,details);
+    const defaultNote = recommended.find(event=>event.id===item.id)?.notes;
+    const notes = [details.overview, (!details.overview||item.notes!==defaultNote) && item.notes].filter(Boolean).map(value=>`<p class="note">${esc(value)}</p>`).join('');
     const toggleText = planned ? 'Remove from My plan' : 'Add to My plan';
-    return `<article class="event-row" data-kind="${esc(item.kind)}" data-event="${esc(item.id)}"><div class="event-time">${esc(item.start||'Flexible')}${item.end?`<small>to ${esc(item.end)}</small>`:''}</div><div class="event-body"><div class="tags">${label(item.kind,item.kind==='Presentation'?'warm':'')}${view==='recommended'&&!item.planned?label('备选','warm'):''}${label(item.food,item.foodTone)}${label(item.access,'warm')}${conflictLabel}</div><h3>${esc(item.title)}</h3>${loc(item.location)}${notes}${picks}${external(item.link,item.source||'Event details','source-link')}</div><div class="row-actions"><button class="icon-button ${planned?'chosen':''}" type="button" title="${toggleText}" aria-label="${toggleText}" aria-pressed="${planned}" data-action="toggle">${icon(planned?'bookmark-check':'bookmark-plus')}</button><button class="icon-button" type="button" title="Edit event" aria-label="Edit event" data-action="edit">${icon('pencil')}</button></div></article>`;
+    return `<article class="event-row" data-kind="${esc(item.kind)}" data-event="${esc(item.id)}"><div class="event-time">${esc(item.start||'Flexible')}${item.end?`<small>to ${esc(item.end)}</small>`:''}</div><div class="event-body"><div class="tags">${label(item.kind,item.kind==='Presentation'?'warm':'')}${view==='recommended'&&!item.planned?label('备选','warm'):''}${label(item.food,item.foodTone)}${label(item.access,'warm')}${conflictLabel}</div><h3>${esc(item.title)}</h3>${loc(item.location)}${credits}${notes}${parts}${papers}${external(item.link,item.source||'Event details','source-link')}${links}</div><div class="row-actions"><button class="icon-button ${planned?'chosen':''}" type="button" title="${toggleText}" aria-label="${toggleText}" aria-pressed="${planned}" data-action="toggle">${icon(planned?'bookmark-check':'bookmark-plus')}</button><button class="icon-button" type="button" title="Edit event" aria-label="Edit event" data-action="edit">${icon('pencil')}</button></div></article>`;
   }
 
   function renderList() {
@@ -127,7 +152,7 @@
     $('#meal-controls').hidden=topic.value!=='Food';
     const search = query.value.trim().toLocaleLowerCase();
     const foodMatch = item => topic.value!=='Food'||meal.value==='all'||(meal.value==='paid' ? item.food==='Paid backup' : Boolean(item.food&&item.foodTone==='free'&&(meal.value!=='meal'||/breakfast|brunch|lunch|dinner|burrito|bbq|grab-and-go meal|早餐|午餐|晚餐/i.test(item.food))));
-    const discoverMatch = item => (topic.value==='All topics'||item.tags.includes(topic.value)||item.kind===topic.value) && foodMatch(item) && (!search||[item.title,item.notes,item.kind,item.location,item.food,...item.tags,...item.picks.map(p=>p.title)].join(' ').toLocaleLowerCase().includes(search));
+    const discoverMatch = item => (topic.value==='All topics'||item.tags.includes(topic.value)||item.kind===topic.value) && foodMatch(item) && (!search||searchText(item).includes(search));
     const found = inDay.filter(item=>view==='recommended' || (view==='plan' ? item.planned : discoverMatch(item))).sort(ordering);
     if (!found.length) {
       list.innerHTML = view === 'plan' ? `<div class="empty"><p>No planned events for this view.</p><button type="button" class="button subtle" data-action="discover">Browse events</button></div>` : `<div class="empty"><p>No matching events.</p><button type="button" class="button subtle" data-action="clear">Clear filters</button></div>`;
