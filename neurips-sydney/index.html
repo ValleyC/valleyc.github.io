@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#173328">
+  <meta name="description" content="NeurIPS Sydney 2026 conference itinerary, December 6 to 12.">
+  <title>Sydney Itinerary | NeurIPS 2026</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="lucide.min.js" defer></script>
+  <script src="agenda.js" defer></script>
+  <script src="app.js?v=2" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="wordmark"><span class="mark" data-icon="map"></span><span>Sydney itinerary<small>NEURIPS 2026</small></span></div>
+      <div class="top-actions">
+        <details class="file-menu" id="file-menu">
+          <summary class="button subtle" title="Calendar and backups"><span data-icon="download"></span><span class="export-label">Export</span></summary>
+          <div class="menu-content">
+            <button type="button" data-action="ics"><span data-icon="calendar-days"></span> Calendar (.ics)</button>
+            <button type="button" data-action="backup"><span data-icon="download"></span> Itinerary backup</button>
+            <button type="button" data-action="import"><span data-icon="upload"></span> Restore backup</button>
+          </div>
+        </details>
+        <button type="button" class="button primary" data-action="new"><span data-icon="plus"></span> Add event</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="cover" aria-labelledby="site-heading">
+      <img src="sydney-harbour.jpg" alt="Sydney Harbour Bridge and Opera House at dusk" width="1280" height="506" fetchpriority="high">
+      <div class="cover-content">
+        <p class="eyebrow">CONFERENCE ITINERARY</p>
+        <h1 id="site-heading">NeurIPS Sydney</h1>
+        <p class="cover-meta"><span data-icon="calendar-days"></span> 6–12 December 2026 <span class="cover-dot" aria-hidden="true"></span> <span data-icon="map-pin"></span> ICC Sydney · AEDT</p>
+      </div>
+      <span class="timezone"><span data-icon="clock-3"></span> AEDT · UTC+11</span>
+    </section>
+    <button type="button" class="poster-shortcut" data-jump-poster lang="zh-CN"><span data-icon="presentation"></span><strong>EDISCO 海报</strong><span>12 月 8 日 · 17:00–20:00 · S1618</span></button>
+    <nav class="date-rail" id="days" aria-label="Itinerary days"></nav>
+    <div class="workspace">
+      <section class="agenda" aria-labelledby="day-heading">
+        <div class="section-top">
+          <div><p class="eyebrow" id="phase"></p><h2 id="day-heading"></h2></div>
+          <div class="segments" aria-label="Itinerary view">
+            <button type="button" data-view="recommended" aria-pressed="true" lang="zh-CN">推荐行程</button>
+            <button type="button" data-view="plan" aria-pressed="false" lang="zh-CN">我的行程<span id="plan-count"></span></button>
+            <button type="button" data-view="discover" aria-pressed="false" lang="zh-CN">更多活动<span id="discover-count"></span></button>
+          </div>
+        </div>
+        <div class="quick-topics" aria-label="Itinerary shortcuts">
+          <button type="button" class="button subtle" data-topic="Food" data-meal-filter="included" lang="zh-CN"><span data-icon="utensils"></span> 免费餐食</button>
+          <button type="button" class="button subtle" data-topic="Networking" lang="zh-CN"><span data-icon="users"></span> 社交活动</button>
+          <button type="button" class="button subtle" data-topic="Careers" lang="zh-CN"><span data-icon="briefcase-business"></span> 招聘交流</button>
+        </div>
+        <div class="discover-tools" id="discover-tools" hidden>
+          <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Find a talk, poster or topic" aria-label="Search events"></label>
+          <label class="select-wrap"><select id="topic" aria-label="Filter by topic"></select><span data-icon="chevron-down"></span></label>
+          <label class="select-wrap" id="meal-controls" hidden><select id="meal" aria-label="Filter by food access"><option value="all">All food</option><option value="included">Free / included</option><option value="meal">Hosted meals</option><option value="paid">Paid backups</option></select><span data-icon="chevron-down"></span></label>
+        </div>
+        <div id="agenda-list"></div>
+      </section>
+      <aside class="side" aria-label="Conference highlights and links">
+        <section class="feature" id="poster-anchor"></section>
+        <section class="side-section">
+          <h2>Research shortlist</h2>
+          <button type="button" class="topic-button" data-topic="Chip design"><span data-icon="cpu"></span><span>AI for chip design</span><span data-icon="chevron-right"></span></button>
+          <button type="button" class="topic-button" data-topic="Diffusion"><span data-icon="network"></span><span>Diffusion &amp; generation</span><span data-icon="chevron-right"></span></button>
+          <button type="button" class="topic-button" data-topic="Optimization"><span data-icon="chart-no-axes-column-increasing"></span><span>Combinatorial optimization</span><span data-icon="chevron-right"></span></button>
+          <button type="button" class="topic-button" data-topic="Agents"><span data-icon="braces"></span><span>Agents &amp; program search</span><span data-icon="chevron-right"></span></button>
+        </section>
+        <section class="side-section">
+          <h2>Around the conference</h2>
+          <button type="button" class="topic-button" data-topic="Food"><span data-icon="utensils"></span><span>Free food &amp; meal backups</span><span data-icon="chevron-right"></span></button>
+          <button type="button" class="topic-button" data-topic="Networking"><span data-icon="users"></span><span>Meetups &amp; networking</span><span data-icon="chevron-right"></span></button>
+          <button type="button" class="topic-button" data-topic="Careers"><span data-icon="briefcase-business"></span><span>Recruiting &amp; internships</span><span data-icon="chevron-right"></span></button>
+        </section>
+        <section class="side-section resources">
+          <h2>Conference links</h2>
+          <a href="https://neurips.cc/virtual/2026/loc/sydney/calendar" target="_blank" rel="noopener"><span data-icon="calendar-days"></span> Official Sydney program</a>
+          <a href="https://luma.com/neurips-sydney?k=c" target="_blank" rel="noopener"><span data-icon="users"></span> Luma side-event calendar</a>
+          <a href="https://neurips.cc/Conferences/2026/PosterInstructions" target="_blank" rel="noopener"><span data-icon="presentation"></span> Poster instructions</a>
+          <a href="https://neurips.cc/MyStuff" target="_blank" rel="noopener"><span data-icon="badge-check"></span> My Stuff &amp; registration</a>
+          <a href="https://iccsydney.com.au/visit/venue-maps/" target="_blank" rel="noopener"><span data-icon="map-pin"></span> ICC Sydney venue maps</a>
+          <a href="https://neurips-ai-for-chip-design-2026.github.io/" target="_blank" rel="noopener"><span data-icon="cpu"></span> AI for Chip Design · Paris only</a>
+        </section>
+      </aside>
+    </div>
+    <footer class="footer"><span>NeurIPS 2026 · Sydney local time</span><span>Edits saved in this browser</span><span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(3)_2019-06-21.jpg">Benh Lieu Song</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (resized)</span></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="event-form">
+      <header class="dialog-head"><h2 id="editor-title">Edit event</h2><button class="icon-button" type="button" data-action="close" aria-label="Close editor" title="Close editor"><span data-icon="x"></span></button></header>
+      <div class="dialog-fields">
+        <label>Event title<input name="title" required maxlength="180"></label>
+        <div class="form-grid times">
+          <label>Date<input name="date" type="date" required></label>
+          <label>Starts<input name="start" type="time"></label>
+          <label>Ends<input name="end" type="time"></label>
+        </div>
+        <div class="form-grid">
+          <label>Category<span class="select-wrap"><select name="kind"></select><span data-icon="chevron-down"></span></span></label>
+          <label>Location<input name="location" maxlength="160"></label>
+        </div>
+        <label>Notes<textarea name="notes" rows="3" maxlength="1200"></textarea></label>
+        <label>Link<input name="link" type="url" placeholder="https://" maxlength="750"></label>
+        <label class="check"><input name="planned" type="checkbox"> Include in My plan</label>
+        <p class="notice" id="edit-notice" hidden></p>
+      </div>
+      <footer class="dialog-actions"><button class="button danger" type="button" data-action="remove"><span data-icon="trash-2"></span> Delete</button><div><button class="button subtle" type="button" data-action="close">Cancel</button><button class="button primary" type="submit">Save event</button></div></footer>
+    </form>
+  </dialog>
+  <input id="backup-file" type="file" accept=".json,application/json" hidden>
+  <div id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
