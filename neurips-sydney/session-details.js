@@ -13,12 +13,38 @@
       overview: 'Together Compiler 用 Agent 搜索更快的 GPU kernel 组合，再通过实测验证速度和正确性。它优化的是推理程序，不是芯片布局布线；候选生成和评估的流程可与 CoEvoP&R 对照。',
       links: [['Together Compiler 技术文章', 'https://www.together.ai/blog/together-compiler-continual-compilation-for-ai-inference']],
     },
+    'dec6-lunch': {
+      credits: [['形式', '自行午餐，不是会议供餐']],
+      links: [['GOMEX 新用户优惠', 'https://www.guzmanygomez.com.au/gomex/']],
+    },
+    'expo-apple-on-device': {
+      credits: [['主办', 'Apple Machine Learning Research'], ['讲者', 'Oncel Tuzel（Apple Distinguished Scientist）']],
+      overview: '分享模型和训练方法如何一起设计以适应端侧硬件。例子包括 MobileCLIP、FastVLM 的速度与精度取舍，以及小模型如何按需从外部记忆读取知识。',
+      links: [['Apple 官方参会日程', 'https://machinelearning.apple.com/updates/apple-at-neurips-2026']],
+    },
+    'expo-baseten-rl': {
+      credits: [['主办', 'Baseten'], ['讲者', '官方场次页未列个人姓名']],
+      label: '展开 workshop 内容',
+      parts: [
+        part('', '先查训练流程是否正确，再比较强化学习方法', ''),
+        part('', '用可检查的奖励与多次采样结果评估训练，排查模型钻奖励漏洞', ''),
+        part('', '议程计划演示 Loops：从接入任务和奖励，到发起训练、查看结果并部署', ''),
+      ],
+      links: [['Baseten Loops 技术介绍', 'https://www.baseten.co/blog/introducing-serverless-loops/']],
+    },
+    'dec6-hallway': {credits: [['形式', '自主交流时间，不是已预约会面，也不是官方活动']]},
     'expo-snacks': noTalk('NeurIPS Expo', '官方茶歇，无报告安排'),
     'intel-bottlenecks': {
       credits: [['主办', 'Intel'], ['讲者', 'Guy Tamir（Intel）']],
       overview: '用 INT4 压缩推理缓存，比较推测解码、多 token 预测与 DFlash，讨论它们怎样影响首 token 延迟、吞吐量、显存和能耗。',
       links: [['Intel 悉尼活动页', 'https://www.intel.com/content/www/us/en/developer/community/event/neurips-resources.html']],
     },
+    'expo-scale-agents': {
+      credits: [['主办', 'Scale AI'], ['议程列出的讲者', 'Mohamed Elfeki（Applied ML 负责人）、Ying Liu（Agents Research 负责人）']],
+      overview: '把真实代码库和工作流程转成能验证结果的任务，再区分训练和测试环境。重点看自动检查、人工抽查和留出任务如何减少 Agent 投机。',
+    },
+    'dec6-haymarket-dinner': {credits: [['形式', '自行晚餐，不需要会议报名']]},
+    'dec6-unplugged': noTalk('Craftship；活动页列 Jeremy Yee 等为主持团队', '桌游与自由交流，无正式报告；仅在候补转正后前往'),
     'tq-dinner': {
       credits: [['主办', 'TQ Ventures'], ['嘉宾', 'Gabriel Kreiman（Engramme 联合创始人兼 CEO）'], ['主持', 'Jonathan Waldorf（TQ Ventures 活动主持）']],
       overview: '从人类记忆研究出发，讨论 AI 应该记住什么、忘掉什么，以及怎么检验记忆机制是否有帮助。先对谈，后晚餐交流。已满，可候补。',
