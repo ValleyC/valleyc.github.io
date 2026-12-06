@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-labelledby="t d">
+  <title id="t">Machine-learning-reinforced massively parallel transient simulation</title>
+  <desc id="d">Schematic: wind, photovoltaic and battery units are replaced by neural-network models and simulated as millions of parallel entities on CPU and GPU.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#5b6770"/>
+    </marker>
+    <g id="turbine">
+      <line x1="0" y1="0" x2="0" y2="58" stroke="#3d6f9e" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#3d6f9e">
+        <path d="M0 0 -4 -36 0 -40 4 -36z"/>
+        <path d="M0 0 -4 -36 0 -40 4 -36z" transform="rotate(120)"/>
+        <path d="M0 0 -4 -36 0 -40 4 -36z" transform="rotate(240)"/>
+      </g>
+      <circle r="6" fill="#fff" stroke="#3d6f9e" stroke-width="3"/>
+    </g>
+    <g id="pv">
+      <rect x="-34" y="-22" width="68" height="44" rx="3" fill="#dfeaf6" stroke="#3d6f9e" stroke-width="3"/>
+      <path d="M-34 -7H34M-34 8H34M-17 -22V22M0 -22V22M17 -22V22" stroke="#3d6f9e" stroke-width="2"/>
+      <line x1="0" y1="22" x2="0" y2="40" stroke="#3d6f9e" stroke-width="4"/>
+    </g>
+    <g id="battery">
+      <rect x="-24" y="-30" width="48" height="64" rx="5" fill="#fff4dc" stroke="#b5851e" stroke-width="3"/>
+      <rect x="-10" y="-38" width="20" height="8" rx="2" fill="#b5851e"/>
+      <rect x="-16" y="4" width="32" height="22" rx="2" fill="#e3b23c"/>
+      <rect x="-16" y="-20" width="32" height="18" rx="2" fill="#e3b23c" opacity=".45"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="800" fill="#fff"/>
+
+  <!-- Panel 1: renewable units -->
+  <rect x="40" y="70" width="430" height="560" rx="22" fill="#f3f7fb" stroke="#9db7d1" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="255" y="122" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#24384c">Renewable units</text>
+  <g transform="translate(140 245)"><use href="#turbine"/></g>
+  <g transform="translate(255 245)"><use href="#turbine"/></g>
+  <g transform="translate(370 245)"><use href="#turbine"/></g>
+  <g transform="translate(140 400)"><use href="#pv"/></g>
+  <g transform="translate(255 400)"><use href="#pv"/></g>
+  <g transform="translate(370 400)"><use href="#pv"/></g>
+  <g transform="translate(140 535)"><use href="#battery"/></g>
+  <g transform="translate(255 535)"><use href="#battery"/></g>
+  <g transform="translate(370 535)"><use href="#battery"/></g>
+  <text x="255" y="610" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#4a5d70">wind · PV · battery storage</text>
+
+  <path d="M488 350H578" stroke="#5b6770" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Panel 2: neural-network models -->
+  <rect x="600" y="70" width="400" height="560" rx="22" fill="#eef7f2" stroke="#8cc3a6" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="800" y="122" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#1f4a37">Neural-network</text>
+  <text x="800" y="162" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#1f4a37">models</text>
+  <g stroke="#9fb9ab" stroke-width="2.5">
+    <path d="M680 260 790 230M680 260 790 330M680 260 790 430M680 260 790 530
+             M680 380 790 230M680 380 790 330M680 380 790 430M680 380 790 530
+             M680 500 790 230M680 500 790 330M680 500 790 430M680 500 790 530
+             M790 230 910 320M790 330 910 320M790 430 910 320M790 530 910 320
+             M790 230 910 440M790 330 910 440M790 430 910 440M790 530 910 440"/>
+  </g>
+  <g fill="#fff" stroke="#2e8b6e" stroke-width="5">
+    <circle cx="680" cy="260" r="22"/><circle cx="680" cy="380" r="22"/><circle cx="680" cy="500" r="22"/>
+  </g>
+  <g fill="#cfeadd" stroke="#2e8b6e" stroke-width="5">
+    <circle cx="790" cy="230" r="22"/><circle cx="790" cy="330" r="22"/><circle cx="790" cy="430" r="22"/><circle cx="790" cy="530" r="22"/>
+  </g>
+  <g fill="#2e8b6e">
+    <circle cx="910" cy="320" r="22"/><circle cx="910" cy="440" r="22"/>
+  </g>
+  <text x="800" y="610" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#3f6253">trained on physics-based EMT data</text>
+
+  <path d="M1018 350H1108" stroke="#5b6770" stroke-width="5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Panel 3: massively parallel CPU-GPU execution -->
+  <rect x="1130" y="70" width="430" height="560" rx="22" fill="#f4f2fb" stroke="#ab9fd6" stroke-width="3" stroke-dasharray="12 8"/>
+  <text x="1345" y="122" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#3a2f66">Parallel CPU–GPU</text>
+  <text x="1345" y="162" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#3a2f66">simulation</text>
+  <rect x="1180" y="200" width="330" height="330" rx="12" fill="#fff" stroke="#6b5bb5" stroke-width="4"/>
+  <g fill="#6b5bb5">
+    <rect x="1198" y="218" width="30" height="30" rx="4"/><rect x="1238" y="218" width="30" height="30" rx="4" opacity=".55"/><rect x="1278" y="218" width="30" height="30" rx="4"/><rect x="1318" y="218" width="30" height="30" rx="4" opacity=".8"/><rect x="1358" y="218" width="30" height="30" rx="4"/><rect x="1398" y="218" width="30" height="30" rx="4" opacity=".55"/><rect x="1438" y="218" width="30" height="30" rx="4"/>
+    <rect x="1198" y="258" width="30" height="30" rx="4" opacity=".8"/><rect x="1238" y="258" width="30" height="30" rx="4"/><rect x="1278" y="258" width="30" height="30" rx="4" opacity=".55"/><rect x="1318" y="258" width="30" height="30" rx="4"/><rect x="1358" y="258" width="30" height="30" rx="4" opacity=".8"/><rect x="1398" y="258" width="30" height="30" rx="4"/><rect x="1438" y="258" width="30" height="30" rx="4" opacity=".55"/>
+    <rect x="1198" y="298" width="30" height="30" rx="4"/><rect x="1238" y="298" width="30" height="30" rx="4" opacity=".8"/><rect x="1278" y="298" width="30" height="30" rx="4"/><rect x="1318" y="298" width="30" height="30" rx="4" opacity=".55"/><rect x="1358" y="298" width="30" height="30" rx="4"/><rect x="1398" y="298" width="30" height="30" rx="4" opacity=".8"/><rect x="1438" y="298" width="30" height="30" rx="4"/>
+    <rect x="1198" y="338" width="30" height="30" rx="4" opacity=".55"/><rect x="1238" y="338" width="30" height="30" rx="4"/><rect x="1278" y="338" width="30" height="30" rx="4" opacity=".8"/><rect x="1318" y="338" width="30" height="30" rx="4"/><rect x="1358" y="338" width="30" height="30" rx="4" opacity=".55"/><rect x="1398" y="338" width="30" height="30" rx="4"/><rect x="1438" y="338" width="30" height="30" rx="4" opacity=".8"/>
+    <rect x="1198" y="378" width="30" height="30" rx="4"/><rect x="1238" y="378" width="30" height="30" rx="4" opacity=".55"/><rect x="1278" y="378" width="30" height="30" rx="4"/><rect x="1318" y="378" width="30" height="30" rx="4" opacity=".8"/><rect x="1358" y="378" width="30" height="30" rx="4"/><rect x="1398" y="378" width="30" height="30" rx="4" opacity=".55"/><rect x="1438" y="378" width="30" height="30" rx="4"/>
+    <rect x="1198" y="418" width="30" height="30" rx="4" opacity=".8"/><rect x="1238" y="418" width="30" height="30" rx="4"/><rect x="1278" y="418" width="30" height="30" rx="4" opacity=".55"/><rect x="1318" y="418" width="30" height="30" rx="4"/><rect x="1358" y="418" width="30" height="30" rx="4" opacity=".8"/><rect x="1398" y="418" width="30" height="30" rx="4"/><rect x="1438" y="418" width="30" height="30" rx="4" opacity=".55"/>
+    <rect x="1198" y="458" width="30" height="30" rx="4"/><rect x="1238" y="458" width="30" height="30" rx="4" opacity=".8"/><rect x="1278" y="458" width="30" height="30" rx="4"/><rect x="1318" y="458" width="30" height="30" rx="4" opacity=".55"/><rect x="1358" y="458" width="30" height="30" rx="4"/><rect x="1398" y="458" width="30" height="30" rx="4" opacity=".8"/><rect x="1438" y="458" width="30" height="30" rx="4"/>
+  </g>
+  <text x="1345" y="610" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#4d4570">entity-component-system framework</text>
+
+  <!-- Result strip -->
+  <rect x="40" y="670" width="1520" height="90" rx="16" fill="#24384c"/>
+  <text x="800" y="728" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#fff">2 million renewable entities  ·  IEEE 118-bus AC/DC system  ·  about 400× faster</text>
+</svg>

@@ -12,10 +12,11 @@ The `.nojekyll` file disables Jekyll processing.
 
 ## Files
 
-- `index.html`: biography, education, six publications, awards and scholarships, teaching, and contact information.
+- `index.html`: biography, education, seven publications with cover figures and summaries, awards and scholarships, teaching, and contact information.
 - `styles.css`: responsive layout and light and dark themes.
-- `site.js`: navigation, publication search, filters, and citation tools.
+- `site.js`: navigation, publication search, filters, citation tools, and figure enlargement.
 - `assets/references.bib`: downloadable bibliography.
+- `assets/papers/`: publication cover figures. `<id>.webp` is the full figure and `<id>-thumb.webp` the thumbnail.
 - `assets/ruogu-chen.jpg`: public profile photograph.
 - `assets/lucide.min.js` and `assets/lucide.LICENSE.txt`: icon library and license.
 

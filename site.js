@@ -109,6 +109,7 @@ const citations = new Map();
 const citationIds = {
   chen2026edisco: 'edisco',
   chen2026coevo: 'coevo',
+  chen2027scoreplace: 'scoreplace',
   chen2026ppaplace: 'ppaplace',
   yang2026coda: 'coda',
   chen2025hil: 'hil',
@@ -120,8 +121,8 @@ const citationReady = fetch('assets/references.bib').then((response) => {
   if (!response.ok) throw new Error('Citation file unavailable');
   return response.text();
 }).then((text) => {
-  text.split(/(?=@(?:misc|article)\{)/).map((entry) => entry.trim()).filter(Boolean).forEach((entry) => {
-    const key = entry.match(/^@(?:misc|article)\{([^,]+)/)?.[1];
+  text.split(/(?=@(?:misc|article|inproceedings)\{)/).map((entry) => entry.trim()).filter(Boolean).forEach((entry) => {
+    const key = entry.match(/^@(?:misc|article|inproceedings)\{([^,]+)/)?.[1];
     const id = citationIds[key];
     if (id) citations.set(id, entry);
   });
@@ -162,4 +163,21 @@ $('#citation-dialog').addEventListener('click', (event) => {
   if (event.target !== $('#citation-dialog')) return;
   const rect = event.target.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
+});
+
+const figureDialog = $('#figure-dialog');
+const figureImage = $('#figure-image');
+$$('[data-figure]').forEach((link) => link.addEventListener('click', (event) => {
+  if (!figureDialog?.showModal) return;
+  event.preventDefault();
+  figureImage.src = link.getAttribute('href');
+  figureImage.alt = link.querySelector('img')?.alt || '';
+  $('#figure-caption').textContent = link.dataset.caption || '';
+  figureDialog.showModal();
+}));
+$('#close-figure')?.addEventListener('click', () => figureDialog.close());
+figureDialog?.addEventListener('click', (event) => {
+  if (event.target !== figureDialog) return;
+  const rect = figureDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) figureDialog.close();
 });
